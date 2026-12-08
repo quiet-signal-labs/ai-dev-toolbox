@@ -100,7 +100,7 @@ ai-dev-toolbox/                  the toolbox
 
 ## Where it stands
 
-Just started. Two projects exist, `plugins` and `dev`, and neither holds a skill yet. The toolbox has not yet been connected to any agent, and the Codex label above has not been tried.
+Just started. Two projects exist: `plugins` is empty, and `dev` holds its first skill, `audit-skill-master`. The toolbox has not yet been connected to any agent, and the Codex label above has not been tried.
 
 ## Credits
 
