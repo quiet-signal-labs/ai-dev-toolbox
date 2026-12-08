@@ -101,3 +101,7 @@ ai-dev-toolbox/                  the toolbox
 ## Where it stands
 
 Just started. Two projects exist, `plugins` and `dev`, and neither holds a skill yet. The toolbox has not yet been connected to any agent, and the Codex label above has not been tried.
+
+## Credits
+
+The skills in this toolbox are inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) by poteto (Lauren Tan), in combination with our own work.
