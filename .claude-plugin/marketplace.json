@@ -1,0 +1,9 @@
+{
+  "name": "ai-dev-toolbox",
+  "description": "The Quiet Signal Labs toolbox for AI agents: one folder per project.",
+  "owner": {
+    "name": "Quiet Signal Labs",
+    "url": "https://quietsignallabs.com"
+  },
+  "plugins": []
+}
