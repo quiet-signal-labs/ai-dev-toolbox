@@ -54,7 +54,7 @@ Follow "Where the audit skill lives" in [SKILL.md](SKILL.md). Check that each ag
 An audit skill nobody has run is a guess.
 
 - **Run it cold.** Have a fresh agent, one that has seen none of your work, follow the audit skill on one feature from start to clean-up. Everything it has to ask or guess is a hole in the skill. Fix the skill and run it again. If you cannot start a fresh agent, follow the text yourself, step by step, doing only what it says, and tell the user it was not a cold read.
-- **Show it can fail.** A gate that has never failed proves nothing. On a throwaway branch or copy, break one thing the audit should catch, such as removing a check. Run the audit and confirm it fails for that reason. Then discard the break and confirm the repo is exactly as it was.
+- **Show it can fail.** A gate that has never failed proves nothing. Give the audit a claim about one feature that you know is false, such as that it handles a case it does not, and confirm the verdict is fail for that reason. Where the repo's rules allow a throwaway copy of the code, also break one thing there that the audit should catch, such as removing a check, and confirm it is caught. Never plant a break in a working folder that other people or sessions share.
 - **Check the evidence survived.** After clean-up, the evidence is still where the skill says it is.
 
 Clean up after every attempt, including the ones that failed.

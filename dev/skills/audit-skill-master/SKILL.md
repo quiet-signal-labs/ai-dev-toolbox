@@ -21,6 +21,12 @@ Look for the audit skill at `.agents/skills/adversarial-audit/` in the repo.
 
 If the user names a mode, use it. If they ask for create and an audit skill already exists, say so and ask whether they mean maintain. Never overwrite an existing audit skill without being told to.
 
+## The repo's own rules come first
+
+Before anything else, read the repo's instruction files. Where they and this skill disagree, the repo wins: follow the repo, and tell the user what you did differently.
+
+A repo may forbid branches or copies, limit which database may be used, or restrict what may be started. Those rules bind the audit skill you write as well, so write them into it.
+
 ## The standard
 
 Both modes build to this standard. Each line is something the audit skill must make true every time it runs.
@@ -40,7 +46,7 @@ Both modes build to this standard. Each line is something the audit skill must m
 - The real folder is `.agents/skills/adversarial-audit/` at the root of the repo. The name is the same in every repo, so the instruction to use it never changes.
 - Some agents read skills from a different folder. For each agent used on this repo that does, add a link from its folder to the real one. Claude Code reads `.claude/skills/`, so it gets a link at `.claude/skills/adversarial-audit`.
 - Check that each agent used on the repo lists the skill. If one will not follow a link, tell the user. Do not quietly keep a second copy, because two copies drift apart.
-- The audit skill is committed with the repo, so every session and every agent gets the same one.
+- The audit skill belongs in the repo's version control, so every session and every agent gets the same one. Leave the commit to the user unless they ask you to make it.
 
 ## What you may change
 
