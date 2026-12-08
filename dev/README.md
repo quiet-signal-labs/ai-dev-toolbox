@@ -15,6 +15,8 @@ Skills for development work.
 3. At each gate, tell a fresh agent to use that audit skill. It proves the new work, tries to break it, checks the structure, and returns pass, fail or blocked.
 4. Run `audit-skill-master` again whenever the repo has moved on, to bring the audit skill back in line.
 
+Where it stands: create mode has been run once on a real repo, and the audit skill it wrote was then used by a fresh agent as a gate. Maintain mode has not been run yet.
+
 Its structure is inspired by two skills in [pstack](https://github.com/cursor/plugins/tree/main/pstack) by poteto (Lauren Tan): `create-verification-skill` and `maintain-verification-skill`. The way of auditing is our own.
 
 The structure of this folder is explained in the [toolbox map](../README.md).
