@@ -39,13 +39,15 @@ Both modes build to this standard. Each line is something the audit skill must m
 6. **It is a gate.** The verdict is pass, fail or blocked. Only a pass lets the work go forward.
 7. **The auditor does not fix.** It reports what it found. The fix goes back to a builder, and a fresh agent audits the result again.
 8. **It reads cold.** Real commands, real names and real paths from this repo. Nothing left as a placeholder, nothing that depends on knowing how the repo was built.
-9. **It audits the work in front of it.** The audit skill does not depend on any plan or schedule. Whoever calls it says what was built, and it confirms that against the changes themselves.
+9. **It audits the work in front of it.** The audit skill does not depend on any plan or schedule, and it names none. Whoever calls it says what was built, and it confirms that against the changes themselves. If the repo's instruction files describe a planning process, with plans, stages or steps, leave all of that out of the audit skill.
 
 ## Where the audit skill lives
 
 - The real folder is `.agents/skills/adversarial-audit/` at the root of the repo. The name is the same in every repo, so the instruction to use it never changes.
 - Some agents read skills from a different folder. For each agent used on this repo that does, add a link from its folder to the real one. Claude Code reads `.claude/skills/`, so it gets a link at `.claude/skills/adversarial-audit`.
-- Check that each agent used on the repo lists the skill. If one will not follow a link, tell the user. Do not quietly keep a second copy, because two copies drift apart.
+- Ask the user which agents they use on this repo. For each one, start it in the repo, have it list its skills, and see that this one is there. If you cannot do that, say the check was not done.
+- If an agent will not follow a link, tell the user. Do not quietly keep a second copy, because two copies drift apart.
+- Inside the audit skill, point to its own files by paths that go through the real folder, and say once near the top that the link and the real folder hold the same files.
 - The audit skill belongs in the repo's version control, so every session and every agent gets the same one. Leave the commit to the user unless they ask you to make it.
 
 ## What you may change

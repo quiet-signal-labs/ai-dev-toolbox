@@ -23,7 +23,7 @@ Only the audit skill's folder. When the app does not do what the map says, there
 
 1. **Find it.** Read the whole audit skill at `.agents/skills/adversarial-audit/`. If it is missing, stop and switch to create mode.
 
-2. **Compare it with the shape.** Note any part in [shape.md](shape.md) that this audit skill lacks or has let go thin. An older audit skill may predate a part.
+2. **Compare it with the shape.** Note any part in [shape.md](shape.md) that this audit skill lacks or has let go thin, and anything in it that the shape rules out, such as a path that exists on only one machine or talk of plans and stages. An older audit skill may predate a rule.
 
 3. **Read what changed.** From the commit recorded as last confirmed to now, read the changes to the repo. If no commit is recorded, use the last change to the audit skill itself and say that you did. Look for:
    - features that were added, removed or changed;
