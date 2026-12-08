@@ -73,11 +73,22 @@ For each thing proven or broken: what was done, the exact command or action, wha
 
 ### 6. Verdict
 
-- **Pass.** Every affected feature was proven and survived every attack, and the structure audit found nothing.
-- **Fail.** Something did not work, something broke under attack, or the structure audit found a problem. List each finding with its evidence.
+Size every finding first.
+
+- **Must fix.** The work does not do what was claimed, something broke under attack in a way a user could meet, data, money or access is at risk, or code sits where it does not belong.
+- **Note.** Small and safe to leave: it does not stop the work doing its job. The builder is told and decides what to do with it.
+
+If you cannot tell which a finding is, call it must fix and say why you were unsure.
+
+Then give the verdict.
+
+- **Pass.** Every affected feature was proven and survived every attack, and nothing must be fixed. A pass can carry notes.
+- **Fail.** At least one finding must be fixed. List each one with its evidence.
 - **Blocked.** The audit could not be completed. Say exactly what stopped it. Blocked is not a pass.
 
-After a fail, the fix goes back to a builder and a fresh agent runs the audit again.
+**Older faults.** A fault that was there before the work still counts when it bears on the work: the new code depends on it, or it stops the work doing what was claimed. The audit exists to show that the work holds up, not only that the new lines are right. Size an older fault like any other finding and mark it as older, so the builder knows the new code was sound and what else has to be fixed for the work to hold. Follow such faults back as far as the link to the work is plain, and stop where it is not. An older fault with no bearing on the work goes on a separate list and does not change the verdict.
+
+After a fail, every must-fix finding goes back to a builder, older ones included, and a fresh agent runs the audit again.
 
 ### 7. What the auditor must not do
 

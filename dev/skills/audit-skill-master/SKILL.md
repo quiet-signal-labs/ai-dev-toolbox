@@ -34,9 +34,9 @@ Both modes build to this standard. Each line is something the audit skill must m
 1. **A fresh agent runs it.** The agent that wrote the code never audits it. Whoever built something reads it the way they meant it, and misses what they got wrong.
 2. **Proof is something that ran.** Reading code and deciding it looks right is an opinion. The audit starts the app, drives it, runs the code, and records what happened.
 3. **It tries to break the work.** Showing the normal case works is the start. The audit then goes after edge cases, bad input, wrong order, repeats and interruptions until it has given the work a real chance to fail.
-4. **It covers everything the change touches.** Every feature the change altered or could have disturbed, through every way in, not through the one path that is easiest to reach.
+4. **It covers everything the change touches.** Every feature the change altered or could have disturbed, through every way in, not through the one path that is easiest to reach. An older fault counts too when it bears on the work, because the point is that the work holds up.
 5. **Structure is audited too.** Code in the wrong part of the repo, a file or folder turned into a catch-all, a boundary crossed: these fail the gate the same as broken behaviour, because they are what makes the next change harder.
-6. **It is a gate.** The verdict is pass, fail or blocked. Only a pass lets the work go forward.
+6. **It is a gate.** The verdict is pass, fail or blocked. Only a pass lets the work go forward. Anything that must be fixed is a fail; small things are passed to the builder as notes.
 7. **The auditor does not fix.** It reports what it found. The fix goes back to a builder, and a fresh agent audits the result again.
 8. **It reads cold.** Real commands, real names and real paths from this repo. Nothing left as a placeholder, nothing that depends on knowing how the repo was built.
 9. **It audits the work in front of it.** The audit skill does not depend on any plan or schedule, and it names none. Whoever calls it says what was built, and it confirms that against the changes themselves. If the repo's instruction files describe a planning process, with plans, stages or steps, leave all of that out of the audit skill.
