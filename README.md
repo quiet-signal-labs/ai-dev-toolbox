@@ -13,6 +13,9 @@ The toolbox is a set of projects. Each project is one folder at the top level, a
 ```
 ai-dev-toolbox/                  the toolbox
 ├── README.md                    this map
+├── AGENTS.md                    the rules for an agent working in this repo
+├── CLAUDE.md                    points Claude Code at AGENTS.md
+├── link-agents.sh               points each agent on a machine at the skills here
 ├── .claude-plugin/              the list of projects, which Claude Code reads
 │
 ├── project-1/                   one folder per project
@@ -47,6 +50,30 @@ ai-dev-toolbox/                  the toolbox
 | `docs/` | Notes for this project, such as how each agent connects to it. |
 | `.claude-plugin/plugin.json` | The label Claude Code reads. |
 | `.codex-plugin/plugin.json` | The label Codex reads. |
+
+## Connecting your agents
+
+Clone the repo, then run this from its root:
+
+```
+./link-agents.sh
+```
+
+It gives each agent a link to every skill in the toolbox, in the folder where that agent looks for your own skills:
+
+| Agent | Folder |
+|---|---|
+| Claude Code | `~/.claude/skills/` |
+| Codex | `~/.agents/skills/` |
+| Gemini (Antigravity) | `~/.gemini/config/skills/` |
+
+The links point back at this folder and nothing is copied, so an edit made here is the edit every agent sees, in whichever folder you are working. It never overwrites something that is already there. Run it again after adding, renaming or removing a skill; `./link-agents.sh --check` shows what it would do without doing it.
+
+## Adding a skill
+
+1. Make a folder for it in a project's `skills/`, with a `SKILL.md` inside. The folder's name is the skill's name, and it must differ from every other skill in the toolbox.
+2. Add it to the table in that project's README.
+3. Run `./link-agents.sh`.
 
 ## Adding a project
 
@@ -100,7 +127,7 @@ ai-dev-toolbox/                  the toolbox
 
 ## Where it stands
 
-Just started. Two projects exist: `plugins` is empty, and `dev` holds its first skill, `audit-skill-master`. The toolbox has not yet been connected to any agent, and the Codex label above has not been tried.
+Just started. Two projects exist: `plugins` is empty, and `dev` holds its first skill, `audit-skill-master`. The link script has been checked with Claude Code and Codex: both list the skill. The Gemini link has not been checked yet, and the Codex label above has not been tried.
 
 ## Credits
 
