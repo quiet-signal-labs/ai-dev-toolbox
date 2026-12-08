@@ -1,0 +1,9 @@
+{
+  "name": "dev",
+  "version": "0.1.0",
+  "description": "Skills Quiet Signal Labs uses for development work.",
+  "author": {
+    "name": "Quiet Signal Labs"
+  },
+  "skills": "./skills/"
+}

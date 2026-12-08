@@ -30,6 +30,13 @@ ai-dev-toolbox/                  the toolbox
     └── ...
 ```
 
+## The projects
+
+| Project | What it is for |
+|---|---|
+| [`plugins/`](plugins/) | Where we make plugins. Nothing in it yet. |
+| [`dev/`](dev/) | Skills for development work. |
+
 ## What is inside a project
 
 | Part | What it holds |
@@ -81,7 +88,9 @@ ai-dev-toolbox/                  the toolbox
    }
    ```
 
-5. **Check it.** Run `claude plugin validate .` from the root, then again from inside the project folder.
+5. **Add it to the table of projects** in this README.
+
+6. **Check it.** Run `claude plugin validate .` from the root, then again from inside the project folder.
 
 ## Rules
 
@@ -91,4 +100,4 @@ ai-dev-toolbox/                  the toolbox
 
 ## Where it stands
 
-Just started. The structure is decided and the first project is still to come. The toolbox has not yet been connected to any agent, and the Codex label above has not been tried.
+Just started. Two projects exist, `plugins` and `dev`, and neither holds a skill yet. The toolbox has not yet been connected to any agent, and the Codex label above has not been tried.

@@ -5,5 +5,16 @@
     "name": "Quiet Signal Labs",
     "url": "https://quietsignallabs.com"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "plugins",
+      "source": "./plugins",
+      "description": "Where Quiet Signal Labs makes plugins."
+    },
+    {
+      "name": "dev",
+      "source": "./dev",
+      "description": "Skills Quiet Signal Labs uses for development work."
+    }
+  ]
 }
